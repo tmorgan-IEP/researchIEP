@@ -18,6 +18,8 @@
 #'   \item \code{\link{IEP_SheetData}}: Add data to chartbook sheet
 #'   \item \code{\link{IEP_SheetImage}}: Add chart image to worksheet
 #'   \item \code{\link{IEP_ProjectExport}}: Export project charts and tables
+#'   \item \code{\link{IEP_ProjectStyle}}: Copy CLAUDE.md to project
+#'   \item \code{\link{IEP_InvertTheme}}: Invert chart theme for dark backgrounds
 #' }
 #'
 #' @section Project Setup Functions:
@@ -29,6 +31,7 @@
 #'   \item \code{\link{IEP_ConflictPriorities}}: Set tidyverse function conflict priorities
 #'   \item \code{\link{IEP_Reload}}: Reload project variables, functions, and conflict priorities
 #'   \item \code{\link{IEP_FigureList}}: List all chart, map, and table definitions in a project
+#'   \item \code{\link{IEP_ProjectStyle}}: Copy CLAUDE.md to project
 #' }
 #'
 #' @section Visualization Functions:
@@ -36,6 +39,7 @@
 #'   \item \code{\link{IEP_ChartTheme}}: Apply standardized IEP chart styling
 #'   \item \code{\link{IEP_ScatterLabels}}: Add directional labels to scatter plots
 #'   \item \code{\link{IEP_SavePlots}}: Save plots in multiple formats and sizes
+#'   \item \code{\link{IEP_InvertTheme}}: Invert chart theme for dark backgrounds
 #' }
 #'
 #' @section Export Functions:
