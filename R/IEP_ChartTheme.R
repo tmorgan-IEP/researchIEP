@@ -17,9 +17,11 @@
 #' @param xgridline Character. "Include" to show vertical gridlines, "Exclude" to hide. Default "Exclude".
 #' @param ygridline Character. "Include" to show horizontal gridlines, "Exclude" to hide. Default "Include".
 #' @param source Character. "Include" to show source caption, "Exclude" to hide. Default "Include".
+#' @param font_size Character. Font size preset: "Standard" (default), "Large", or "Extra Large".
 #'
 #' @return A ggplot object with IEP theme applied
 #' @export
+#' @importFrom ggplot2 labs theme_minimal theme element_text element_blank element_line scale_y_continuous
 #'
 #' @examples
 #' \dontrun{
@@ -45,15 +47,16 @@
 #'                            xgridline = "Include",
 #'                            yaxis = "Exclude")
 #' }
-IEP_ChartTheme <- function(plot, 
+IEP_ChartTheme <- function(plot,
                           chart_info,
                           plottitle = "Include",
-                          xaxis = "Include", 
+                          xaxis = "Include",
                           yaxis = "Include",
                           xgridline = "Exclude",
                           ygridline = "Include",
-                          source = "Include") {
-  
+                          source = "Include",
+                          font_size = c("Standard", "Large", "Extra Large")) {
+
   # Check for required global variables (fonts)
   if (!exists("HEAVY_FONT")) {
     HEAVY_FONT <- "Arial Bold"
@@ -63,7 +66,15 @@ IEP_ChartTheme <- function(plot,
     LIGHT_FONT <- "Arial"
     message("Note: LIGHT_FONT not found, using 'Arial'")
   }
-  
+
+  # Set font sizes based on preset
+ font_size <- match.arg(font_size)
+  font_sizes <- switch(font_size,
+    "Standard" = list(title = 13, subtitle = 9, caption = 7, axis_text = 6.5, axis_title = 7, legend = 7),
+    "Large" = list(title = 16, subtitle = 11, caption = 9, axis_text = 9, axis_title = 10, legend = 9),
+    "Extra Large" = list(title = 20, subtitle = 14, caption = 11, axis_text = 12, axis_title = 13, legend = 12)
+  )
+
   # Validate chart_info
   required_fields <- c("title", "xtext", "ytext", "source")
   missing_fields <- setdiff(required_fields, names(chart_info))
@@ -92,24 +103,24 @@ IEP_ChartTheme <- function(plot,
       # Text settings
       text = element_text(family = HEAVY_FONT),
       plot.title = if (plottitle == "Include") {
-        element_text(size = 13, family = HEAVY_FONT)
+        element_text(size = font_sizes$title, family = HEAVY_FONT)
       } else {
         element_blank()
       },
       plot.title.position = "plot",
-      plot.subtitle = element_text(size = 9),
-      
+      plot.subtitle = element_text(size = font_sizes$subtitle),
+
       # Caption settings
       plot.caption = if (source == "Include") {
-        element_text(hjust = 0, colour = "#888686", size = 7)
+        element_text(hjust = 0, colour = "#888686", size = font_sizes$caption)
       } else {
         element_blank()
       },
       plot.caption.position = "plot",
-      
+
       # Axis settings
-      axis.text = element_text(colour = "#444444", size = 6.5, family = LIGHT_FONT),
-      axis.title = element_text(face = "bold", size = 7, family = HEAVY_FONT),
+      axis.text = element_text(colour = "#444444", size = font_sizes$axis_text, family = LIGHT_FONT),
+      axis.title = element_text(face = "bold", size = font_sizes$axis_title, family = HEAVY_FONT),
       axis.line.x = if (xaxis == "Include") {
         element_line(colour = "#444444")
       } else {
@@ -120,7 +131,7 @@ IEP_ChartTheme <- function(plot,
       } else {
         element_blank()
       },
-      
+
       # Grid settings
       panel.grid.minor = element_blank(),
       panel.grid.major.x = if (xgridline == "Include") {
@@ -133,10 +144,10 @@ IEP_ChartTheme <- function(plot,
       } else {
         element_blank()
       },
-      
+
       # Legend settings
       legend.title = element_blank(),
-      legend.text = element_text(size = 7, family = LIGHT_FONT)
+      legend.text = element_text(size = font_sizes$legend, family = LIGHT_FONT)
     )
   
   # Apply theme and labels to plot

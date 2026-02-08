@@ -10,6 +10,7 @@
 #'
 #' @return Invisibly returns the path to the .Rprofile file
 #' @export
+#' @importFrom utils file.edit
 #'
 #' @examples
 #' \dontrun{
@@ -123,12 +124,12 @@ IEP_EditProfile <- function(scope = c("user", "project"),
   }
   
   cat("\nCommon .Rprofile uses:\n")
-  cat("• Set default CRAN mirror\n")
-  cat("• Load frequently used packages\n")
-  cat("• Set working directory\n")
-  cat("• Define custom functions\n")
-  cat("• Set R options (digits, width, etc.)\n")
-  cat("• Set environment variables\n")
+  cat("- Set default CRAN mirror\n")
+  cat("- Load frequently used packages\n")
+  cat("- Set working directory\n")
+  cat("- Define custom functions\n")
+  cat("- Set R options (digits, width, etc.)\n")
+  cat("- Set environment variables\n")
   
   cat("\nRemember: .Rprofile runs at R startup.\n")
   cat("Changes take effect after restarting R.\n")

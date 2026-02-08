@@ -11,6 +11,9 @@ IEP_SavePlots(
   paths = NULL,
   formats = c("png", "svg"),
   bg = "transparent",
+  inverse = TRUE,
+  inverse_bg = "#1a1a2e",
+  font_size_override = NULL,
   verbose = FALSE
 )
 }
@@ -31,6 +34,13 @@ IEP_SavePlots(
 
 \item{bg}{Background color for PNG files. Default "transparent".}
 
+\item{inverse}{Logical. Also save inverse-themed versions for dark backgrounds? Default TRUE.}
+
+\item{inverse_bg}{Background color for inverse plots. Default "#1a1a2e".}
+
+\item{font_size_override}{Character or NULL. Override font sizes for all charts: "Standard", "Large",
+or "Extra Large". NULL (default) keeps existing font sizes.}
+
 \item{verbose}{Logical. Print save locations? Default FALSE.}
 }
 \value{
@@ -39,6 +49,7 @@ Invisibly returns a list of saved file paths
 \description{
 Saves plots (charts, maps, or diagrams) in both PNG and SVG formats across
 three standard sizes (small, medium, large) to designated output directories.
+Optionally creates inverse-themed versions for dark PowerPoint backgrounds.
 }
 \examples{
 \dontrun{

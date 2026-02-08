@@ -10,9 +10,17 @@ Roxygen: list(markdown = TRUE)
 RoxygenNote: 7.3.2
 URL: https://github.com/tmorgan-IEP/researchIEP
 BugReports: https://github.com/tmorgan-IEP/researchIEP/issues
-Imports: 
+Imports:
     cowplot,
     ggplot2,
     grid,
     openxlsx,
     rio
+Suggests:
+    conflicted,
+    devtools,
+    DiagrammeRsvg,
+    readr,
+    remotes,
+    rstudioapi,
+    rsvg

@@ -1,3 +1,48 @@
+#' Set Up Claude Code Configuration for a Project
+#'
+#' Copies the standard IEP CLAUDE.md from the shared drive to the project's .claude folder.
+#' This provides Claude Code with project-specific context and coding standards.
+#'
+#' @param project_path Path to the project root. Defaults to current working directory.
+#' @param overwrite If TRUE, replaces existing CLAUDE.md. Default FALSE.
+#'
+#' @return Invisibly returns TRUE if the file was copied, FALSE otherwise.
+#' @export
+IEP_ProjectStyle <- function(project_path = getwd(), overwrite = FALSE) {
+
+  # Location of master file on shared drive
+  source_file <- paste0(IEP_USERPATH, "/Research/Resources/IEP_CLAUDE.md")
+
+  # Destination in project
+  claude_dir <- file.path(project_path, ".claude")
+  dest_file <- file.path(claude_dir, "CLAUDE.md")
+
+  # Check source exists
+  if (!file.exists(source_file)) {
+    warning("Source file not found: ", source_file,
+            "\nEnsure IEP_USERPATH is set correctly.")
+    return(invisible(FALSE))
+  }
+
+  # Create .claude folder if it doesn't exist
+  if (!dir.exists(claude_dir)) {
+    dir.create(claude_dir, recursive = TRUE)
+  }
+
+  # Check if file already exists
+  if (file.exists(dest_file) && !overwrite) {
+    message("CLAUDE.md already exists. Use overwrite = TRUE to replace.")
+    return(invisible(FALSE))
+  }
+
+  # Copy the file
+  file.copy(source_file, dest_file, overwrite = overwrite)
+  message("CLAUDE.md copied to ", dest_file)
+
+  return(invisible(TRUE))
+}
+
+
 #' Create IEP Project Folder Structure
 #'
 #' Creates a standardized folder structure for IEP research projects with
@@ -22,13 +67,13 @@
 #' @examples
 #' \dontrun{
 #' # Create simple structure in current directory
-#' IEP_ProjectFolders()
+#' IEP_ProjectSetup()
 #' 
 #' # Create complex structure with custom name
-#' IEP_ProjectFolders("~/Projects/Analysis", type = "complex", 
+#' IEP_ProjectSetup("~/Projects/Analysis", type = "complex", 
 #'                    project_name = "Q1 Revenue Analysis")
 #' }
-IEP_ProjectFolders <- function(base_path = getwd(), type = "simple", project_name = NULL) {
+IEP_ProjectSetup <- function(base_path = getwd(), type = "simple", project_name = NULL) {
   
   # Parameter validation
   if (!type %in% c("simple", "complex")) {
@@ -65,21 +110,10 @@ IEP_ProjectFolders <- function(base_path = getwd(), type = "simple", project_nam
       paste0("# Created: ", Sys.Date()),
       "",
       "library(researchIEP)",
-      "PACKAGE_PRIORITY = c(filter = \"dplyr\", select = \"dplyr\", lag = \"dplyr\", first = \"dplyr\")",
       "",
-      "# - f_PackagePriorities: Gives priority to tidyverse functions. Will remove issues with filter(), select() etc.",
-      "f_ConflictPriorities <- function() {",
-      "  # Check if 'conflicted' package is installed, install if not",
-      "  if (!requireNamespace(\"conflicted\", quietly = TRUE)) {",
-      "    install.packages(\"conflicted\")",
-      "  }",
-      "  library(conflicted)",
-      "  ",
-      "  # Set conflict preferences using the global PACKAGE_PRIORITY",
-      "  for (conflict_func in names(PACKAGE_PRIORITY)) {",
-      "    conflict_prefer(conflict_func, PACKAGE_PRIORITY[[conflict_func]])",
-      "  }",
-      "}",
+      "# Set conflict priorities (dplyr over base R)",
+      "# Add project-specific overrides: IEP_ConflictPriorities(custom = c(map = \"purrr\"))",
+      "IEP_ConflictPriorities()",
       ""
     ),
     
@@ -234,6 +268,9 @@ IEP_ProjectFolders <- function(base_path = getwd(), type = "simple", project_nam
     }
   }
   
+  # Set up Claude Code configuration
+  IEP_ProjectStyle(project_path = base_path)
+
   # Success message
   cat("Folder structure created or updated successfully!\n")
   cat("Type:", type, "\n")

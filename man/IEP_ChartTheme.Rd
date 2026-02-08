@@ -12,7 +12,8 @@ IEP_ChartTheme(
   yaxis = "Include",
   xgridline = "Exclude",
   ygridline = "Include",
-  source = "Include"
+  source = "Include",
+  font_size = c("Standard", "Large", "Extra Large")
 )
 }
 \arguments{
@@ -37,6 +38,8 @@ IEP_ChartTheme(
 \item{ygridline}{Character. "Include" to show horizontal gridlines, "Exclude" to hide. Default "Include".}
 
 \item{source}{Character. "Include" to show source caption, "Exclude" to hide. Default "Include".}
+
+\item{font_size}{Character. Font size preset: "Standard" (default), "Large", or "Extra Large".}
 }
 \value{
 A ggplot object with IEP theme applied

@@ -6,7 +6,7 @@
 #'
 #' @section Main Functions:
 #' \itemize{
-#'   \item \code{\link{IEP_ProjectFolders}}: Create standardized project structure
+#'   \item \code{\link{IEP_ProjectSetup}}: Create standardized project structure
 #'   \item \code{\link{IEP_LibraryLoader}}: Load multiple packages efficiently  
 #'   \item \code{\link{IEP_ChartTheme}}: Apply IEP chart styling
 #'   \item \code{\link{IEP_EditProfile}}: Edit or create R profile configuration
@@ -22,10 +22,13 @@
 #'
 #' @section Project Setup Functions:
 #' \itemize{
-#'   \item \code{\link{IEP_ProjectFolders}}: Create standardized project folder structure
+#'   \item \code{\link{IEP_ProjectSetup}}: Create standardized project folder structure
 #'   \item \code{\link{IEP_EditProfile}}: Edit or create R profile configuration
 #'   \item \code{\link{IEP_ShowProfile}}: Display current R profile settings
 #'   \item \code{\link{IEP_LibraryLoader}}: Load and install multiple packages efficiently
+#'   \item \code{\link{IEP_ConflictPriorities}}: Set tidyverse function conflict priorities
+#'   \item \code{\link{IEP_Reload}}: Reload project variables, functions, and conflict priorities
+#'   \item \code{\link{IEP_FigureList}}: List all chart, map, and table definitions in a project
 #' }
 #'
 #' @section Visualization Functions:
@@ -48,7 +51,7 @@
 #' To create a new project with IEP structure:
 #' \preformatted{
 #' library(researchIEP)
-#' IEP_ProjectFolders("path/to/project", type = "simple")
+#' IEP_ProjectSetup("path/to/project", type = "simple")
 #' }
 #'
 #' To set up your R environment:
@@ -59,3 +62,13 @@
 #'
 #' @keywords internal
 "_PACKAGE"
+
+# Declare global variables used by package functions
+# These are expected to be defined in user's project environment
+utils::globalVariables(c(
+ "HEAVY_FONT", "LIGHT_FONT",
+ "GPI_CHARTS", "GPI_MAPS",
+ "IMAGE_FILES", "CHART_FILES", "MAP_FILES", "TABLE_FILES", "POWERPOINT_FILES",
+ "CHART_UNIT", "IEP_USERPATH",
+ "figure_count", "table_count"
+))

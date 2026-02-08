@@ -51,11 +51,9 @@ IEP_ScatterLabels <- function(plot,
                               right_text = "", 
                               up_text = "", 
                               down_text = "",
-                              xposition = 0.07, 
+                              xposition = 0.07,
                               yposition = 0.045) {
-  
-  require(cowplot)
-  
+
   # Check for required font variable
   if (!exists("HEAVY_FONT")) {
     HEAVY_FONT <- "Arial Bold"

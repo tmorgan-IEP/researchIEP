@@ -4,7 +4,14 @@
 \alias{IEP_ProjectExport}
 \title{Export Project Charts and Tables}
 \usage{
-IEP_ProjectExport(section, workbook, spreadsheet, chartlist)
+IEP_ProjectExport(
+  section,
+  workbook,
+  spreadsheet,
+  chartlist,
+  inverse = TRUE,
+  font_size_override = NULL
+)
 }
 \arguments{
 \item{section}{Character. Section identifier for numbering (e.g., "1", "2", "A")}
@@ -14,6 +21,11 @@ IEP_ProjectExport(section, workbook, spreadsheet, chartlist)
 \item{spreadsheet}{Character. Path to save the final workbook}
 
 \item{chartlist}{Character vector of chart/table variable names to process}
+
+\item{inverse}{Logical. Also save inverse-themed chart versions for dark backgrounds? Default TRUE.}
+
+\item{font_size_override}{Character or NULL. Override font sizes for all charts: "Standard", "Large",
+or "Extra Large". NULL (default) keeps existing font sizes from when charts were created.}
 }
 \value{
 Invisibly returns NULL (saves workbook and updates global counters)

@@ -11,6 +11,7 @@
 #'
 #' @return Invisibly returns a list with installation and loading details
 #' @export
+#' @importFrom utils installed.packages install.packages
 #'
 #' @examples
 #' \dontrun{
@@ -84,7 +85,7 @@ IEP_LibraryLoader <- function(..., install_missing = TRUE, quiet = FALSE,
             install.packages("remotes", repos = repos, quiet = TRUE)
           }
           
-          tryCatch({
+          install_success <- tryCatch({
             if (requireNamespace("remotes", quietly = TRUE)) {
               remotes::install_github(github_spec, quiet = quiet)
             } else {
@@ -92,25 +93,33 @@ IEP_LibraryLoader <- function(..., install_missing = TRUE, quiet = FALSE,
             }
             newly_installed <- c(newly_installed, package_name)
             installed_from_github <- c(installed_from_github, package_name)
+            TRUE
           }, error = function(e) {
-            failed_install <- c(failed_install, spec)
             warning(paste("Failed to install", spec, "from GitHub:", e$message))
-            next
+            FALSE
           })
+          if (!install_success) {
+            failed_install <- c(failed_install, spec)
+            next
+          }
         } else {
           # Install from CRAN
           message(paste("Installing", package_name, "from CRAN..."))
-          tryCatch({
+          install_success <- tryCatch({
             install.packages(package_name, repos = repos, quiet = quiet)
             newly_installed <- c(newly_installed, package_name)
+            TRUE
           }, error = function(e) {
             # If CRAN fails, provide helpful message
-            failed_install <- c(failed_install, package_name)
             warning(paste("Failed to install", package_name, "from CRAN:", e$message,
                          "\nIf this is a GitHub package, specify it as 'owner/repo' or",
                          "use github_packages parameter"))
-            next
+            FALSE
           })
+          if (!install_success) {
+            failed_install <- c(failed_install, package_name)
+            next
+          }
         }
       } else {
         failed_install <- c(failed_install, spec)
@@ -141,24 +150,24 @@ IEP_LibraryLoader <- function(..., install_missing = TRUE, quiet = FALSE,
     if (length(installed_from_github) > 0) {
       cran_installs <- setdiff(newly_installed, installed_from_github)
       if (length(cran_installs) > 0) {
-        cat("✓ Newly INSTALLED from CRAN:", paste(cran_installs, collapse = ", "), "\n")
+        cat("[+] Newly INSTALLED from CRAN:", paste(cran_installs, collapse = ", "), "\n")
       }
-      cat("✓ Newly INSTALLED from GitHub:", paste(installed_from_github, collapse = ", "), "\n")
+      cat("[+] Newly INSTALLED from GitHub:", paste(installed_from_github, collapse = ", "), "\n")
     } else {
-      cat("✓ Newly INSTALLED packages:", paste(newly_installed, collapse = ", "), "\n")
+      cat("[+] Newly INSTALLED packages:", paste(newly_installed, collapse = ", "), "\n")
     }
   }
-  
+
   if (length(newly_loaded) > 0) {
-    cat("✓ Newly loaded packages:", paste(newly_loaded, collapse = ", "), "\n")
+    cat("[+] Newly loaded packages:", paste(newly_loaded, collapse = ", "), "\n")
   }
-  
+
   if (length(already_loaded) > 0) {
-    cat("• Already loaded:", paste(already_loaded, collapse = ", "), "\n")
+    cat("[*] Already loaded:", paste(already_loaded, collapse = ", "), "\n")
   }
-  
+
   if (length(failed_install) > 0) {
-    cat("✗ Failed to install/load:", paste(failed_install, collapse = ", "), "\n")
+    cat("[!] Failed to install/load:", paste(failed_install, collapse = ", "), "\n")
   }
   
   cat("===============================\n\n")
